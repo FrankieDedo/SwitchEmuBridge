@@ -38,7 +38,7 @@ SDL_Renderer* ui_renderer(void) { return g_ren; }
 
 bool ui_init(void) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) return false;
-    g_win = SDL_CreateWindow("Eglantine Bridge", 0, 0, UI_W, UI_H, 0);
+    g_win = SDL_CreateWindow("SwitchEmuBridge", 0, 0, UI_W, UI_H, 0);
     if (!g_win) return false;
     g_ren = SDL_CreateRenderer(g_win, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
     if (!g_ren) return false;
@@ -223,7 +223,7 @@ void ui_header(const char* subtitle) {
     static const int px[5] = {0, 12, 8, -8, -12}, py[5] = {-12, -4, 10, 10, -4};
     for (int i = 0; i < 5; i++) ui_round_rect(cx + px[i] - 9, cy + py[i] - 9, 18, 18, 9, UI_ACCENT);
     ui_round_rect(cx - 4, cy - 4, 8, 8, 4, UI_TEXT);
-    ui_text(76, 16, "Eglantine Bridge", 30, UI_TEXT, 0, UI_LEFT);
+    ui_text(76, 16, "SwitchEmuBridge", 30, UI_TEXT, 0, UI_LEFT);
     if (subtitle) ui_text(UI_W - 32, 22, subtitle, 22, UI_TEXT_DIM, 700, UI_RIGHT);
     ui_fill(0, 72, UI_W, 2, UI_ACCENT);
 }
@@ -296,15 +296,15 @@ bool ui_tap(int* x, int* y) {
     return true;
 }
 
-/* Card in the middle of the screen: game name, what Eglantine is doing, progress. */
+/* Card in the middle of the screen: game name, what the emulator is doing, progress. */
 void ui_loading_card(const char* game, const char* text, SDL_Color accent, int value, int total,
                               double t) {
     ui_fill(0, 0, UI_W, UI_H, (SDL_Color){0x10, 0x12, 0x14, 0xc8});   /* dim the picture */
     const int w = 820, h = 250, x = (UI_W - w) / 2, y = (UI_H - h) / 2;
     ui_round_rect(x, y, w, h, 18, UI_ROW_A);
     ui_fill(x + 18, y, w - 36, 4, accent);
-    ui_text(UI_W / 2, y + 26, "EGLANTINE", 18, UI_TEXT_DIM, 0, UI_CENTER);
-    ui_text(UI_W / 2, y + 54, game && game[0] ? game : "Eglantine Bridge", 34, UI_TEXT, w - 60, UI_CENTER);
+    ui_text(UI_W / 2, y + 26, "NOW PLAYING", 18, UI_TEXT_DIM, 0, UI_CENTER);
+    ui_text(UI_W / 2, y + 54, game && game[0] ? game : "SwitchEmuBridge", 34, UI_TEXT, w - 60, UI_CENTER);
     ui_text(UI_W / 2, y + 108, text, 24, UI_TEXT, w - 60, UI_CENTER);
 
     const int bx = x + 60, by = y + 160, bw = w - 120, bh = 12;

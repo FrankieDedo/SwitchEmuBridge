@@ -1,11 +1,11 @@
-# Eglantine Bridge
+# SwitchEmuBridge
 
-Play the games running in **Eglantine** (a Nintendo Switch 2 emulator based on Eden) on your PC
-from a **Nintendo Switch 1**. The PC streams video and audio to a homebrew app on the console,
-and the console sends its controls back, rumble included.
+Play the games running in **Lichii** (a Nintendo Switch / Switch 2 emulator based on Eglantine and Eden)
+on your PC from a **Nintendo Switch 1**. The PC streams video and audio to a homebrew app on the
+console, and the console sends its controls back, rumble included.
 
 ```
- Switch 1 (homebrew app)                      PC (Eglantine with the bridge built in)
+ Switch 1 (homebrew app)                      PC (Lichii with the bridge built in)
  ┌───────────────────────────┐   UDP input   ┌────────────────────────────────────┐
  │ Joy-Con / Pro Controller, │ ────────────► │ virtual gamepad: player 1 / handheld│
  │ touch screen, gyroscope   │               │                                    │
@@ -30,18 +30,18 @@ and the console sends its controls back, rumble included.
 ## Requirements
 
 - A Switch 1 with custom firmware (and sigpatches for the NSP).
-- Eglantine with the bridge built in. Today that is [PokeDinner](https://git.eden-emu.dev/Franseven/PokeDinner-a-Eglantine-Fork),
-  a fork of Eglantine. See [docs/EGLANTINE_INTEGRATION.md](docs/EGLANTINE_INTEGRATION.md).
-  For an unmodified Eglantine there is an external mode, with some limits (see below).
+- Lichii with the bridge built in: [Lichii-bridge](https://github.com/FrankieDedo/Lichii-bridge), a fork of
+  [Lichii](https://github.com/zortos293/lichii). See [docs/LICHII_INTEGRATION.md](docs/LICHII_INTEGRATION.md).
+  For an unmodified emulator there is an external mode, with some limits (see below).
 - The PC and the console on the same network (or port forwarding, see *Playing away from home*).
 
 ## Playing
 
 1. Install the app on the Switch: the **NSP** (recommended: it has its own HOME menu icon, the
-   keyboard and all the memory) or copy `eglantine-bridge.nro` to `sdmc:/switch/`.
-2. Start Eglantine on the PC. The bridge listens on TCP and UDP port 52141. On the first run
+   keyboard and all the memory) or copy `switch-emu-bridge.nro` to `sdmc:/switch/`.
+2. Start Lichii-bridge on the PC. The bridge listens on TCP and UDP port 52141. On the first run
    Windows may ask for network access: allow private networks.
-3. Open Eglantine Bridge on the Switch and pick the PC. The first time, type the PIN shown on the PC.
+3. Open SwitchEmuBridge on the Switch and pick the PC. The first time, type the PIN shown on the PC.
 4. Pick a game. The first row continues the game already running on the PC.
 
 On the Switch, while playing:
@@ -57,7 +57,7 @@ On Windows, with:
 - [devkitPro](https://devkitpro.org/) with `switch-dev switch-sdl2 switch-sdl2_ttf switch-ffmpeg switch-libopus`.
 
 Double-click **`build.bat`**, or run `./build.sh` from Git Bash. It builds the PC tools in
-`build/host/` and the Switch app in `switch-client/eglantine-bridge.nro`. devkitPro's `make` does not
+`build/host/` and the Switch app in `switch-client/switch-emu-bridge.nro`. devkitPro's `make` does not
 accept spaces in paths, so the script builds the Switch app in a temporary copy.
 
 ### NSP
@@ -66,25 +66,31 @@ accept spaces in paths, so the script builds the Switch app in a temporary copy.
 ./make_nsp.sh path/to/prod.keys
 ```
 
-Makes `switch-client/eglantine-bridge.nsp` (title ID `05EB0B1D00000000`), the full app, not a
+Makes `switch-client/switch-emu-bridge.nsp` (title ID `05EB0B1D00000000`), the full app, not a
 forwarder: the `.nro` is not needed on the SD card. The keys are only used to encrypt the NSP and are
 not stored in it. The first run downloads and builds [hacBrewPack](https://github.com/rlaphoenix/hacBrewPack)
 (GPLv2) in `tools/hacbrewpack/`.
 
-## External mode (unmodified Eglantine)
+The title ID is the same as when the project was called Eglantine Bridge, so the NSP updates an
+existing install. The app moves its settings and pairings from `sdmc:/config/eglantine-bridge` to
+`sdmc:/config/switch-emu-bridge` the first time it starts.
 
-`build/host/eglantine_bridge.exe` works next to a stock Eglantine: it captures the emulator window
-(DXGI) and the PC audio (WASAPI), and passes the controls through the DSU/cemuhook protocol that
-Eglantine already supports. Once, in Eglantine: *Emulation → Configure → Controls*:
+## External mode (unmodified emulator)
+
+`build/host/switch_emu_bridge.exe` works next to a stock Lichii, Eglantine or other Eden-family
+emulator: it captures the emulator window (DXGI) and the PC audio (WASAPI), and passes the controls
+through the DSU/cemuhook protocol the emulator already supports. Once, in the emulator:
+*Emulation → Configure → Controls*:
 
 - *Advanced* tab: turn on **Enable UDP controllers** (the server `127.0.0.1:26760` is the default);
 - *Player 1* tab: pick **UDP Controller 0** as the input device (it appears once the Switch is connected).
 
 Limits: no rumble (DSU has none), no game list or loading screen, the audio is the whole PC's, and the
-Eglantine window must stay visible (full screen is fine, minimised is not). Options:
-`--window "title"` if the emulator window has another name, `--no-audio`.
+emulator window must stay visible (full screen is fine, minimised is not). Options:
+`--window "title"` if the emulator window is not called "Lichii" (e.g. `--window "Eglantine"`),
+`--no-audio`.
 
-## Testing without Eglantine
+## Testing without the emulator
 
 - `build/host/ebridge_host_cli.exe`: a test host. It sends colour bars with a square that follows the
   left stick (green while A is held), a 440 Hz tone while A is held, and three fake games.
@@ -94,15 +100,15 @@ Eglantine window must stay visible (full screen is fine, minimised is not). Opti
   python tools/ebridge_sim.py client --host 127.0.0.1 --seconds 5 --dump video.h264 --dump-audio audio.opus --drop 0.02
   python tools/ebridge_sim.py client --host 127.0.0.1 --games --launch 1
   ```
-- `tools/dsu_test_client.py`: pretends to be Eglantine and prints the controls that
-  `eglantine_bridge.exe` would send it.
+- `tools/dsu_test_client.py`: pretends to be the emulator and prints the controls that
+  `switch_emu_bridge.exe` would send it.
 - `tools/ui_preview/`: draws the Switch app's screens on a PC, to check the layout without a console.
 
 ## Troubleshooting
 
 Until the first picture arrives, the Switch shows a thin bar at the bottom: **red** = no video
 packets, **yellow** = packets arrive but no frame decodes, **green** = frames decoded. While streaming,
-the app writes `sdmc:/config/eglantine-bridge/log.txt` every second (video, audio, network).
+the app writes `sdmc:/config/switch-emu-bridge/log.txt` every second (video, audio, network).
 
 ## Playing away from home
 
@@ -117,10 +123,13 @@ Switch (a DDNS name works too). The traffic is **not encrypted** yet
 | `common/ebridge_protocol.h` | Packet format, shared by the Switch app and the PC |
 | `switch-client/` | Switch app (C, libnx, SDL2): menus, connection, controls, video, audio |
 | `host/` | C++ library for the PC (sessions, video and audio encoding, DSU server), used by the emulator |
-| `host/tools/` | External mode (`eglantine_bridge.exe`) and the test host |
+| `host/tools/` | External mode (`switch_emu_bridge.exe`) and the test host |
 | `tools/` | Simulators, DSU test client, UI preview |
-| `docs/` | [Protocol](docs/PROTOCOL.md) and [emulator integration](docs/EGLANTINE_INTEGRATION.md) |
+| `docs/` | [Protocol](docs/PROTOCOL.md) and [emulator integration](docs/LICHII_INTEGRATION.md) |
+
+The code keeps the short `ebridge` prefix (library, namespace, protocol) from the project's first name.
 
 ## License
 
-GPL-3.0-or-later, see [LICENSE](LICENSE). The app icon is Eglantine's flower.
+GPL-3.0-or-later, see [LICENSE](LICENSE). The app icon is Eglantine's flower, from the project's
+first name.

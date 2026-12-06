@@ -65,7 +65,7 @@ static void DrawPattern(std::vector<uint8_t>& px, int w, int h, uint32_t frame, 
 
 int main(int argc, char** argv) {
     ebridge::HostConfig cfg;
-    cfg.name = "Eglantine (test)";
+    cfg.name = "SwitchEmuBridge (test)";
     if (argc > 1) cfg.port = static_cast<uint16_t>(std::atoi(argv[1]));
 
     ebridge::Host host(cfg);

@@ -1,4 +1,4 @@
-// Eglantine Bridge - Switch client: pick a PC and a game, then stream it
+// SwitchEmuBridge - Switch client: pick a PC and a game, then stream it
 // (video, audio, controls, rumble). The menus are drawn with SDL (ui.c).
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +18,7 @@
 #define MAX_ENTRIES 32
 #define SEC_NS 1000000000ULL
 /* Written once per second while streaming: lets us debug without a screen. */
-#define LOG_PATH "sdmc:/config/eglantine-bridge/log.txt"
+#define LOG_PATH "sdmc:/config/switch-emu-bridge/log.txt"
 
 typedef struct {
     char ip[64];
@@ -368,7 +368,7 @@ static bool game_menu(eb_session_t* s, const char* pc_name) {
         ui_begin();
         ui_header(pc_name);
         draw_list(rows, total, sel, top, heads);
-        if (n == 0) ui_text(UI_W / 2, LIST_Y + ROW_H + 40, "Eglantine's game library is empty.", 24,
+        if (n == 0) ui_text(UI_W / 2, LIST_Y + ROW_H + 40, "The emulator's game library is empty.", 24,
                             UI_TEXT_DIM, 0, UI_CENTER);
         ui_footer(hints, 2, count_text);
         ui_present();
@@ -558,7 +558,7 @@ int main(int argc, char** argv) {
 
     while (appletMainLoop()) {
         if (rescan) {
-            ui_wait("Looking for Eglantine on the local network...", NULL);
+            ui_wait("Looking for the PC on the local network...", NULL);
             found_count = eb_discover(found, 16, 1000);
             entry_count = build_entries(entries, found, found_count);
             if (sel >= entry_count) sel = 0;

@@ -58,9 +58,9 @@ BOOL CALLBACK FindTop(HWND hwnd, LPARAM lp) {
     if (!IsWindowVisible(hwnd)) return TRUE;
     wchar_t cls[64] = {0};
     GetClassNameW(hwnd, cls, 64);
-    // Eglantine is a Qt app: skips e.g. an Explorer window on the "Eglantine bridge" folder.
+    // The emulators are Qt apps: skips e.g. an Explorer window on a folder with the same name.
     if (c->qt_only && std::wcsncmp(cls, L"Qt", 2) != 0) return TRUE;
-    // Never our own console (its title is the path of eglantine_bridge.exe).
+    // Never our own console (its title is the path of switch_emu_bridge.exe).
     if (!std::wcscmp(cls, L"ConsoleWindowClass") || !std::wcscmp(cls, L"CASCADIA_HOSTING_WINDOW_CLASS"))
         return TRUE;
     wchar_t title[512] = {0};

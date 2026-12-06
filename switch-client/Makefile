@@ -1,5 +1,5 @@
 #---------------------------------------------------------------------------------
-# Eglantine Bridge - Switch client (libnx). Build with devkitPro: `make`
+# SwitchEmuBridge - Switch client (libnx). Build with devkitPro: `make`
 #---------------------------------------------------------------------------------
 .SUFFIXES:
 
@@ -10,12 +10,12 @@ endif
 TOPDIR ?= $(CURDIR)
 include $(DEVKITPRO)/libnx/switch_rules
 
-TARGET      := eglantine-bridge
+TARGET      := switch-emu-bridge
 BUILD       := build
 SOURCES     := source
 DATA        := data
 INCLUDES    := include ../common
-APP_TITLE   := Eglantine Bridge
+APP_TITLE   := SwitchEmuBridge
 APP_AUTHOR  := FrankieDedo
 APP_VERSION := 1.0.0
 

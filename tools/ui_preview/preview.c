@@ -58,7 +58,7 @@ int main(int argc, char** argv) {
 
     /* PC list */
     row_t pcs[3] = {0};
-    pcs[0] = (row_t){"Eglantine", "192.168.1.20:52141", {"On the network"}, ICON_PC, NULL, NULL, {0}};
+    pcs[0] = (row_t){"Lichii", "192.168.1.20:52141", {"On the network"}, ICON_PC, NULL, NULL, {0}};
     pcs[1] = (row_t){"PC-salotto", "192.168.1.35:52141", {"Saved"}, ICON_PC, NULL, "Busy", UI_YELLOW};
     pcs[2] = (row_t){"Enter the PC's address", "IP and port, also to play away from home", {0}, ICON_ADD,
                      NULL, NULL, {0}};

@@ -5,8 +5,10 @@
 #include <sys/stat.h>
 #include <switch.h>
 
-#define STORE_DIR  "sdmc:/config/eglantine-bridge"
+#define STORE_DIR  "sdmc:/config/switch-emu-bridge"
 #define STORE_FILE STORE_DIR "/hosts.txt"
+/* Folder used before the rename to SwitchEmuBridge: moved once, so pairings survive. */
+#define OLD_STORE_DIR "sdmc:/config/eglantine-bridge"
 
 static void to_hex(const uint8_t* p, int n, char* out) {
     for (int i = 0; i < n; i++) sprintf(out + i * 2, "%02x", p[i]);
@@ -27,6 +29,8 @@ static bool from_hex(const char* s, uint8_t* out, int n) {
  *   host <ip> <port> <secret hex> <name...>          */
 void store_load(store_t* s) {
     memset(s, 0, sizeof *s);
+    struct stat st;
+    if (stat(STORE_DIR, &st) != 0 && stat(OLD_STORE_DIR, &st) == 0) rename(OLD_STORE_DIR, STORE_DIR);
     bool have_id = false;
     FILE* f = fopen(STORE_FILE, "r");
     if (f) {

@@ -58,10 +58,10 @@ endif()
 add_executable(ebridge_host_cli tools/ebridge_host_cli.cpp)
 target_link_libraries(ebridge_host_cli PRIVATE ebridge_host)
 
-# External host: plays Eglantine on the Switch without modifying the emulator
-# (captures its window, feeds the controls through Eglantine's DSU support).
+# External host: plays the emulator on the Switch without modifying the emulator
+# (captures its window, feeds the controls through the emulator's DSU support).
 if(WIN32)
-    add_executable(eglantine_bridge tools/eglantine_bridge.cpp tools/window_capture.cpp
+    add_executable(switch_emu_bridge tools/switch_emu_bridge.cpp tools/window_capture.cpp
                                     tools/audio_capture.cpp)
-    target_link_libraries(eglantine_bridge PRIVATE ebridge_host d3d11 dxgi ole32)
+    target_link_libraries(switch_emu_bridge PRIVATE ebridge_host d3d11 dxgi ole32)
 endif()

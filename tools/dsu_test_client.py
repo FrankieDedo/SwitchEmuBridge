@@ -2,7 +2,7 @@
 
   python tools/dsu_test_client.py [--port 26760] [--seconds 10]
 
-Subscribes to the DSU server of eglantine_bridge.exe, checks every packet the
+Subscribes to the DSU server of switch_emu_bridge.exe, checks every packet the
 way Eglantine does (magic, version, length, CRC32) and prints what Eglantine
 would see, using the same conversions as src/input_common/drivers/udp_client.cpp.
 """

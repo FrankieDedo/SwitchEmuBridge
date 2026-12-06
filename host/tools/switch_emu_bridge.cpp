@@ -1,12 +1,13 @@
-// Eglantine Bridge - external host: plays Eglantine on the Switch WITHOUT
+// SwitchEmuBridge - external host: plays an Eden-family emulator (Lichii,
+// Eglantine, Eden...) on the Switch WITHOUT
 // modifying the emulator.
-//   video    : captures the Eglantine window from the screen (DXGI duplication)
-//   controls : DSU server on 127.0.0.1:26760, read by Eglantine's built-in
+//   video    : captures the emulator window from the screen (DXGI duplication)
+//   controls : DSU server on 127.0.0.1:26760, read by the emulator's built-in
 //              "UDP Controller" support (buttons, sticks, gyro, touch)
 //   audio    : captures what the PC plays (WASAPI loopback), sent as Opus
 //   rumble   : not available (DSU has no rumble)
 //
-// Usage: eglantine_bridge [--window "Eglantine"] [--any-window] [--no-audio]
+// Usage: switch_emu_bridge [--window "Lichii"] [--any-window] [--no-audio]
 //                         [--port 52141] [--dsu-port 26760]
 #include <atomic>
 #include <chrono>
@@ -48,9 +49,8 @@ static void EnableDpiAwareness() {
 }
 
 int main(int argc, char** argv) {
-    std::string window_title = "Eglantine";
+    std::string window_title = "Lichii";
     ebridge::HostConfig cfg;
-    cfg.name = "Eglantine";
     uint16_t dsu_port = 26760;
     bool qt_only = true, audio = true;
     for (int i = 1; i < argc; i++) {
@@ -67,6 +67,7 @@ int main(int argc, char** argv) {
         else if (!std::strcmp(argv[i], "--port")) cfg.port = static_cast<uint16_t>(std::atoi(argv[++i]));
         else if (!std::strcmp(argv[i], "--dsu-port")) dsu_port = static_cast<uint16_t>(std::atoi(argv[++i]));
     }
+    cfg.name = window_title;   // the name the console shows for this PC
     SetConsoleOutputCP(CP_UTF8);
     EnableDpiAwareness();
 
@@ -96,9 +97,9 @@ int main(int argc, char** argv) {
         return 1;
     }
     std::printf(
-        "Eglantine Bridge (external) - listening for the Switch on TCP+UDP %u\n"
+        "SwitchEmuBridge (external) - listening for the Switch on TCP+UDP %u\n"
         "\n"
-        "Eglantine setup (only once):\n"
+        "Emulator setup (only once):\n"
         "  1. Emulation > Configure > Controls > Advanced: turn on \"Enable UDP\n"
         "     controllers\". The server 127.0.0.1:%u is already the default one\n"
         "     (Motion/Touch > Configure).\n"
@@ -138,12 +139,12 @@ int main(int argc, char** argv) {
             std::this_thread::sleep_for(std::chrono::milliseconds(50));
             continue;
         }
-        // Tell the user once whether Eglantine is reading the controls.
+        // Tell the user once whether the emulator is reading the controls.
         const int clients = dsu.ClientCount();
         if (clients != last_dsu_clients && now - streaming_since > std::chrono::seconds(4)) {
             last_dsu_clients = clients;
-            Log(clients ? "Eglantine is reading the controls (DSU)%s"
-                        : "Eglantine is not reading the controls yet: enable the UDP controller (see above)%s");
+            Log(clients ? "The emulator is reading the controls (DSU)%s"
+                        : "The emulator is not reading the controls yet: enable the UDP controller (see above)%s");
         }
 
         if (!cap.HasWindow() && now - last_find > std::chrono::seconds(1)) {
@@ -152,7 +153,7 @@ int main(int argc, char** argv) {
                 Log("capturing the window: %s", cap.WindowTitle());
                 warned_no_window = false;
             } else if (!warned_no_window) {
-                Log("window \"%s\" not found: open Eglantine (checking every second)", window_title);
+                Log("window \"%s\" not found: open the emulator (checking every second)", window_title);
                 warned_no_window = true;
             }
         }

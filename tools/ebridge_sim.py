@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Eglantine Bridge - reference simulator (protocol v1).
+SwitchEmuBridge - reference simulator (protocol v1).
 
   python tools/ebridge_sim.py host   [--port 52141] [--pin 1234]
       Mock PC host: answers discovery, handles pairing, prints the input it
       receives and sends a test rumble pulse when A is pressed.
-      Use it to test the real Switch app before Eglantine is patched.
+      Use it to test the real Switch app before the emulator is patched.
 
   python tools/ebridge_sim.py client [--host IP] [--port 52141] [--pin 1234] [--seconds 3]
       Mock Switch client: discovers (or uses --host), pairs, streams fake

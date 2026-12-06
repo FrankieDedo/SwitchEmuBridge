@@ -1,4 +1,4 @@
-# Eglantine Bridge protocol (v1)
+# SwitchEmuBridge protocol (v1)
 
 The exact packet layout is in [`common/ebridge_protocol.h`](../common/ebridge_protocol.h): little-endian,
 packed structs with static size checks. [`tools/ebridge_sim.py`](../tools/ebridge_sim.py) is a reference
@@ -102,7 +102,7 @@ at the start of each session. Older consoles ignore it.
 
 ## Controls in external mode
 
-`eglantine_bridge.exe` passes the controls to an unmodified Eglantine through the **DSU/cemuhook**
+`switch_emu_bridge.exe` passes the controls to an unmodified emulator (Lichii, Eglantine...) through the **DSU/cemuhook**
 protocol the emulator already supports (`src/input_common/drivers/udp_client.cpp`): a UDP server on
 `127.0.0.1:26760` with one controller with buttons, sticks, gyroscope, accelerometer and touch. The
 conversions are the inverse of Eglantine's: gyroscope × 312, accelerometer axes reordered, touch in the

@@ -4,7 +4,7 @@ setlocal
 cd /d "%~dp0"
 
 rem Windows can't overwrite a running exe: close the bridge programs first.
-for %%E in (ebridge_host_cli.exe eglantine_bridge.exe) do (
+for %%E in (ebridge_host_cli.exe switch_emu_bridge.exe) do (
     tasklist /FI "IMAGENAME eq %%E" | find /I "%%E" >nul
     if not errorlevel 1 (
         echo Closing %%E so it can be rebuilt...
@@ -27,6 +27,6 @@ if errorlevel 1 (
     echo *** Build FAILED: see the error above. ***
 ) else (
     echo.
-    echo *** Done. Copy switch-client\eglantine-bridge.nro to the SD card, or build the NSP with make_nsp.sh. ***
+    echo *** Done. Copy switch-client\switch-emu-bridge.nro to the SD card, or build the NSP with make_nsp.sh. ***
 )
 pause

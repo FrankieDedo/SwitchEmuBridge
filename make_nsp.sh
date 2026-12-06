@@ -21,7 +21,7 @@ VERSION=1.0.0
 
 TMP="$(cygpath -m "${LOCALAPPDATA:-C:/Temp}")/ebridge-switch-build"
 case "$TMP" in *" "*) TMP="C:/Temp/ebridge-switch-build" ;; esac
-ELF="$TMP/switch-client/eglantine-bridge.elf"
+ELF="$TMP/switch-client/switch-emu-bridge.elf"
 [ -f "$ELF" ] || { echo "missing $ELF: run ./build.sh first" >&2; exit 1; }
 [ -f "$KEYS" ] || { echo "keys file not found: $KEYS" >&2; exit 1; }
 if [ ! -f "$HBP" ]; then
@@ -40,8 +40,8 @@ rm -rf "$WORK"
 mkdir -p "$WORK/exefs" "$WORK/control" "$WORK/out"
 
 "$TOOLS/elf2nso.exe" "$ELF" "$WORK/exefs/main"
-"$TOOLS/npdmtool.exe" "$ROOT/switch-client/nsp/eglantine_bridge.json" "$WORK/exefs/main.npdm"
-"$TOOLS/nacptool.exe" --create "Eglantine Bridge" "FrankieDedo" "$VERSION" "$WORK/control/control.nacp" \
+"$TOOLS/npdmtool.exe" "$ROOT/switch-client/nsp/switch_emu_bridge.json" "$WORK/exefs/main.npdm"
+"$TOOLS/nacptool.exe" --create "SwitchEmuBridge" "FrankieDedo" "$VERSION" "$WORK/control/control.nacp" \
     --titleid="$TITLE_ID"
 ICON="$ROOT/switch-client/icon.jpg"
 [ -f "$ICON" ] || ICON="$MSYS/opt/devkitpro/libnx/default_icon.jpg"
@@ -59,5 +59,5 @@ grep -E '^[[:space:]]*(header_key|key_area_key_application_[0-9a-fA-F]{2}|master
     --nspdir out --ncadir nca --tempdir temp --backupdir backup
 
 NSP="$(ls "$WORK"/out/*.nsp | head -1)"
-cp "$NSP" "$ROOT/switch-client/eglantine-bridge.nsp"
-echo "OK: switch-client/eglantine-bridge.nsp"
+cp "$NSP" "$ROOT/switch-client/switch-emu-bridge.nsp"
+echo "OK: switch-client/switch-emu-bridge.nsp"

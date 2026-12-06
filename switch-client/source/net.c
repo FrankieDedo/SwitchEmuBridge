@@ -143,7 +143,7 @@ bool eb_connect(eb_session_t* s, const char* ip, uint16_t port, const uint8_t cl
     }
     s->tcp = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
     if (s->tcp < 0 || connect(s->tcp, (struct sockaddr*)&addr, sizeof addr) != 0) {
-        snprintf(err, err_len, "cannot connect to %s:%u (is Eglantine open?)", ip, port);
+        snprintf(err, err_len, "cannot connect to %s:%u (is the emulator open?)", ip, port);
         eb_close(s, false);
         return false;
     }
